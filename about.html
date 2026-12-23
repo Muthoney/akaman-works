@@ -13,6 +13,7 @@
   <title>About Us | Akaman Works — Architectural Visualization</title>
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 
 <body>
@@ -29,6 +30,7 @@
       <a class="active" href="about.html" aria-current="page">About</a>
       <a href="services.html">Services</a>
       <a href="work.html">Our Work</a>
+      <a href="clients.html">Clients</a>
       <a href="contact.html">Contact</a>
     </nav>
 
@@ -37,206 +39,105 @@
 
   <main>
 
-    <!-- PAGE BANNER -->
-    <section class="page-banner">
+    <!-- THE LENS: a drawing with the finished render hidden underneath -->
+    <section class="lens" id="lens">
+      <div class="lens-picture" id="lensPicture">
+        <img src="images/about/zuri-lines.jpg" alt="Line drawing of the three-storey Zuri 01 house" width="1400" height="900">
+        <img class="lens-render" src="images/zuri-01-garden.jpg" alt="Finished render of the same house" width="1400" height="900">
+        <span class="lens-ring" aria-hidden="true"></span>
+      </div>
 
-      <p class="eyebrow">THE STORY BEHIND THE VISION</p>
-
-      <h1>About Akaman Works</h1>
-
-      <p>
-        Thoughtful design. Realistic visualization.
-        Architecture brought to life.
-      </p>
-
+      <div class="lens-text">
+        <h1>You see a drawing. <span>We see a home.</span></h1>
+        <p>Move across the picture to see what we see.</p>
+        <button class="btn btn-outline" id="lensToggle" type="button" aria-pressed="false">Show the finished house</button>
+      </div>
     </section>
 
 
-    <!-- ABOUT INTRODUCTION -->
-    <section class="section about-layout">
+    <!-- OUR STORY AS A FLOOR PLAN -->
+    <section class="house" id="story">
+      <header class="house-head">
+        <h2>Come in, have a look around.</h2>
+        <p>This is Akaman Works as a floor plan. Pick a room and we'll walk you there.</p>
+      </header>
 
-      <div>
+      <div class="house-layout">
+        <div class="plan-sheet">
+          <svg class="plan" id="plan" viewBox="0 0 1000 660" role="img" aria-label="Floor plan with a hall, studio, kitchen, living room and terrace">
+            <g class="rooms">
+              <rect data-room="kitchen" x="30" y="30" width="370" height="270"/>
+              <rect data-room="living" x="30" y="300" width="370" height="310"/>
+              <rect data-room="hall" x="400" y="30" width="200" height="580"/>
+              <rect data-room="studio" x="600" y="30" width="370" height="290"/>
+              <rect data-room="terrace" x="600" y="320" width="370" height="290"/>
+            </g>
+            <g class="furniture">
+              <path d="M36 36H394V84H92V294H36ZM92 84H36M36 190H92"/><rect x="180" y="44" width="62" height="32" rx="4"/><circle cx="196" cy="60" r="8"/><circle cx="226" cy="60" r="8"/><rect x="44" y="118" width="38" height="50" rx="6"/><rect x="190" y="150" width="120" height="70" rx="6"/><path transform="translate(220 134) rotate(0)" d="M-13 -11H13V13H-13ZM-13 -11Q0 -20 13 -11"/><path transform="translate(280 134) rotate(0)" d="M-13 -11H13V13H-13ZM-13 -11Q0 -20 13 -11"/><path transform="translate(220 238) rotate(180)" d="M-13 -11H13V13H-13ZM-13 -11Q0 -20 13 -11"/><path transform="translate(280 238) rotate(180)" d="M-13 -11H13V13H-13ZM-13 -11Q0 -20 13 -11"/>
+              <rect x="80" y="540" width="200" height="56" rx="12"/><path d="M80 582H280M180 540V582"/><rect x="60" y="430" width="250" height="100" rx="4" stroke-dasharray="4 5"/><ellipse cx="180" cy="484" rx="56" ry="24"/><path d="M130 318H270V334H130Z"/><g transform="translate(62 572)"><circle r="16"/><path d="M0 0L0 -16" transform="rotate(0)"/><path d="M0 0L0 -16" transform="rotate(45)"/><path d="M0 0L0 -16" transform="rotate(90)"/><path d="M0 0L0 -16" transform="rotate(135)"/><path d="M0 0L0 -16" transform="rotate(180)"/><path d="M0 0L0 -16" transform="rotate(225)"/><path d="M0 0L0 -16" transform="rotate(270)"/><path d="M0 0L0 -16" transform="rotate(315)"/></g><g transform="translate(330 336)"><circle r="16"/><path d="M0 0L0 -16" transform="rotate(0)"/><path d="M0 0L0 -16" transform="rotate(45)"/><path d="M0 0L0 -16" transform="rotate(90)"/><path d="M0 0L0 -16" transform="rotate(135)"/><path d="M0 0L0 -16" transform="rotate(180)"/><path d="M0 0L0 -16" transform="rotate(225)"/><path d="M0 0L0 -16" transform="rotate(270)"/><path d="M0 0L0 -16" transform="rotate(315)"/></g>
+              <rect x="700" y="44" width="230" height="58"/><path d="M730 44V102M760 56L900 56M760 70L872 70M760 84L890 84"/><path transform="translate(815 124) rotate(180)" d="M-13 -11H13V13H-13ZM-13 -11Q0 -20 13 -11"/><rect x="664" y="222" width="150" height="70" transform="rotate(-6 739 257)"/><path d="M684 248L790 238M686 262L760 255" /><path d="M940 130H964V300H940ZM940 172H964M940 214H964M940 256H964"/><g transform="translate(632 60)"><circle r="16"/><path d="M0 0L0 -16" transform="rotate(0)"/><path d="M0 0L0 -16" transform="rotate(45)"/><path d="M0 0L0 -16" transform="rotate(90)"/><path d="M0 0L0 -16" transform="rotate(135)"/><path d="M0 0L0 -16" transform="rotate(180)"/><path d="M0 0L0 -16" transform="rotate(225)"/><path d="M0 0L0 -16" transform="rotate(270)"/><path d="M0 0L0 -16" transform="rotate(315)"/></g>
+              <path d="M640 350H940V400H640Z"/><path d="M660 350V400M680 350V400M700 350V400M720 350V400M740 350V400M760 350V400M780 350V400M800 350V400M820 350V400M840 350V400M860 350V400M880 350V400M900 350V400M920 350V400"/><rect x="838" y="440" width="46" height="110" rx="8"/><rect x="900" y="440" width="46" height="110" rx="8"/><path d="M838 474H884M900 474H946"/><g transform="translate(646 576)"><circle r="20"/><path d="M0 0L0 -20" transform="rotate(0)"/><path d="M0 0L0 -20" transform="rotate(45)"/><path d="M0 0L0 -20" transform="rotate(90)"/><path d="M0 0L0 -20" transform="rotate(135)"/><path d="M0 0L0 -20" transform="rotate(180)"/><path d="M0 0L0 -20" transform="rotate(225)"/><path d="M0 0L0 -20" transform="rotate(270)"/><path d="M0 0L0 -20" transform="rotate(315)"/></g><g transform="translate(700 588)"><circle r="14"/><path d="M0 0L0 -14" transform="rotate(0)"/><path d="M0 0L0 -14" transform="rotate(45)"/><path d="M0 0L0 -14" transform="rotate(90)"/><path d="M0 0L0 -14" transform="rotate(135)"/><path d="M0 0L0 -14" transform="rotate(180)"/><path d="M0 0L0 -14" transform="rotate(225)"/><path d="M0 0L0 -14" transform="rotate(270)"/><path d="M0 0L0 -14" transform="rotate(315)"/></g><g transform="translate(936 584)"><circle r="18"/><path d="M0 0L0 -18" transform="rotate(0)"/><path d="M0 0L0 -18" transform="rotate(45)"/><path d="M0 0L0 -18" transform="rotate(90)"/><path d="M0 0L0 -18" transform="rotate(135)"/><path d="M0 0L0 -18" transform="rotate(180)"/><path d="M0 0L0 -18" transform="rotate(225)"/><path d="M0 0L0 -18" transform="rotate(270)"/><path d="M0 0L0 -18" transform="rotate(315)"/></g>
+              <rect x="452" y="60" width="96" height="26" rx="3"/><g transform="translate(430 572)"><circle r="13"/><path d="M0 0L0 -13" transform="rotate(0)"/><path d="M0 0L0 -13" transform="rotate(45)"/><path d="M0 0L0 -13" transform="rotate(90)"/><path d="M0 0L0 -13" transform="rotate(135)"/><path d="M0 0L0 -13" transform="rotate(180)"/><path d="M0 0L0 -13" transform="rotate(225)"/><path d="M0 0L0 -13" transform="rotate(270)"/><path d="M0 0L0 -13" transform="rotate(315)"/></g>
+            </g>
+            <g class="walls">
+              <path d="M30 30H970V320M970 320H600V205M600 135V30M400 30V135M400 205V430M400 500V610M30 30V610H460M540 610H600V500M600 430V320M30 300H400"/>
+            </g>
+            <path class="terrace-edge" d="M970 320V610H600"/>
+            <g class="glazing"><path d="M130 30H270M30 380V520M720 30H880M970 110V250M600 435V495M110 610H290"/></g>
+            <g class="doors"><path d="M400 135H330M400 205A70 70 0 0 1 330 135M600 135H670M600 205A70 70 0 0 0 670 135M400 430H330M400 500A70 70 0 0 1 330 430M460 610V530M540 610A80 80 0 0 0 460 530"/></g>
+            <g class="room-names" aria-hidden="true">
+              <text x="250" y="190" dy=".35em">Kitchen</text><text x="215" y="400">Living room</text><text x="500" y="120">Hall</text><text x="780" y="196">Studio</text><text x="740" y="450">Terrace</text>
+              <text class="entry" x="500" y="646">Front door</text>
+            </g>
+            <g id="footprints"></g>
+            <g id="walker" transform="translate(500 560)"><ellipse rx="19" ry="10"/><circle r="8.5"/></g>
+          </svg>
+        </div>
 
-        <p class="eyebrow">WHO WE ARE</p>
+        <div class="house-side">
+          <div class="room-buttons" id="roomButtons" role="group" aria-label="Rooms">
+          <button type="button" data-room="hall">Who we are</button>
+          <button type="button" data-room="studio">How we think</button>
+          <button type="button" data-room="kitchen">What we value</button>
+          <button type="button" data-room="living">Our mission</button>
+          <button type="button" data-room="terrace">Our vision</button>
+          </div>
 
-        <h2>Transforming architectural ideas into visual experiences.</h2>
+          <div class="room-texts" aria-live="polite">
+            <article class="room-text" data-room="hall">
+              <h3>Who we are</h3>
+              <p>Akaman Works is an architectural visualization brand. We help people see the potential of a space before it is built.</p>
+              <p>We turn architectural concepts into detailed visuals that communicate form, atmosphere, materials and design intent. A strong visualization does more than show a building: it helps you imagine being there.</p>
+            </article>
+            <article class="room-text" data-room="studio">
+              <h3>How we think</h3>
+              <dl>
+                <dt>Understand the vision</dt><dd>We start with the concept, the goals and the details that make each design its own.</dd>
+                <dt>Shape the experience</dt><dd>Composition, materials, lighting and surroundings come together as one picture.</dd>
+                <dt>Bring ideas to life</dt><dd>We present the design so it is engaging, understandable and true to its character.</dd>
+              </dl>
+            </article>
+            <article class="room-text" data-room="kitchen">
+              <h3>What we value</h3>
+              <dl>
+                <dt>Creativity</dt><dd>We look for thoughtful ways to show the character and potential of a space.</dd>
+                <dt>Attention to detail</dt><dd>Small things convince the eye, from material finishes to the direction of light.</dd>
+                <dt>Continuous growth</dt><dd>We refine our craft and learn from every project.</dd>
+              </dl>
+            </article>
+            <article class="room-text" data-room="living">
+              <h3>Our mission</h3>
+              <p>To transform architectural concepts into clear, compelling visualizations that help communicate design ideas and bring spaces to life.</p>
+            </article>
+            <article class="room-text" data-room="terrace">
+              <h3>Our vision</h3>
+              <p>To build a distinctive architectural visualization brand known for thoughtful presentation, creative exploration and a commitment to visual quality.</p>
+            </article>
+          </div>
 
-        <p>
-          Akaman Works is an architectural visualization brand
-          dedicated to helping people see the potential of a space
-          before it is built. We translate architectural concepts
-          into detailed visual presentations that communicate
-          form, atmosphere, materials, and design intent.
-        </p>
-
-        <p>
-          From contemporary residential exteriors to carefully
-          considered interiors, our approach combines visual
-          storytelling, attention to detail, and an appreciation
-          for the relationship between light, texture, and space.
-        </p>
-
-        <p>
-          We believe a strong visualization does more than show
-          a building. It helps people imagine what it could feel
-          like to experience that space.
-        </p>
-
+          <button class="next-room" id="nextRoom" type="button">Next room <span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
-
-
-      <div class="card">
-
-        <p class="eyebrow">OUR PURPOSE</p>
-
-        <h3>Our Mission</h3>
-
-        <p>
-          To transform architectural concepts into clear,
-          compelling visualizations that help communicate design
-          ideas and bring spaces to life.
-        </p>
-
-        <h3>Our Vision</h3>
-
-        <p>
-          To build a distinctive architectural visualization
-          brand known for thoughtful presentation, creative
-          exploration, and a commitment to visual quality.
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- OUR APPROACH -->
-    <section class="section">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">HOW WE THINK</p>
-
-        <h2>Every detail helps tell the story.</h2>
-
-        <p>
-          Our approach is guided by the belief that architecture
-          should be presented with clarity, character, and purpose.
-        </p>
-
-      </div>
-
-
-      <div class="card-grid">
-
-        <article class="card">
-
-          <p class="eyebrow">01 / CONCEPT</p>
-
-          <h3>Understand the Vision</h3>
-
-          <p>
-            We begin by understanding the architectural concept,
-            project goals, intended atmosphere, and details
-            that make each design unique.
-          </p>
-
-        </article>
-
-
-        <article class="card">
-
-          <p class="eyebrow">02 / CRAFT</p>
-
-          <h3>Shape the Experience</h3>
-
-          <p>
-            We consider composition, materials, lighting,
-            textures, and surrounding environments to develop
-            a coherent visual presentation.
-          </p>
-
-        </article>
-
-
-        <article class="card">
-
-          <p class="eyebrow">03 / PRESENTATION</p>
-
-          <h3>Bring Ideas to Life</h3>
-
-          <p>
-            We aim to present architectural ideas in a way
-            that feels engaging, understandable, and true
-            to the design's intended character.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- OUR VALUES -->
-    <section class="section">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">WHAT GUIDES US</p>
-
-        <h2>Our values</h2>
-
-        <p>
-          The principles behind every concept, composition,
-          and visual experience we create.
-        </p>
-
-      </div>
-
-
-      <div class="card-grid">
-
-        <article class="card">
-
-          <h3>Creativity</h3>
-
-          <p>
-            We explore ideas with imagination, finding
-            thoughtful ways to communicate the character
-            and potential of architectural spaces.
-          </p>
-
-        </article>
-
-
-        <article class="card">
-
-          <h3>Attention to Detail</h3>
-
-          <p>
-            We value the small details that contribute
-            to a convincing image, from material finishes
-            to the quality and direction of light.
-          </p>
-
-        </article>
-
-
-        <article class="card">
-
-          <h3>Continuous Growth</h3>
-
-          <p>
-            We believe in refining our craft, exploring
-            new techniques, and learning from every
-            architectural visualization project.
-          </p>
-
-        </article>
-
-      </div>
-
     </section>
 
 
@@ -271,6 +172,7 @@
 
 
   <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
 
 </body>
 </html>

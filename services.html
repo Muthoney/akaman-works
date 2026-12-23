@@ -13,6 +13,7 @@
   <title>Services | Akaman Works — Architectural Visualization</title>
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/services.css">
 </head>
 
 <body>
@@ -29,6 +30,7 @@
       <a href="about.html">About</a>
       <a class="active" href="services.html" aria-current="page">Services</a>
       <a href="work.html">Our Work</a>
+      <a href="clients.html">Clients</a>
       <a href="contact.html">Contact</a>
     </nav>
 
@@ -37,182 +39,153 @@
 
   <main>
 
-    <!-- PAGE BANNER -->
-    <section class="page-banner">
-
-      <p class="eyebrow">OUR EXPERTISE</p>
-
-      <h1>
-        Architecture,<br>
-        <span>beautifully visualized.</span>
-      </h1>
-
-      <p>
-        We transform architectural ideas into compelling visual
-        experiences, helping clients explore spaces, understand
-        designs, and communicate their vision before construction begins.
-      </p>
-
-      <a class="btn" href="#services">Explore Our Services</a>
-
+    <!-- INTRO -->
+    <section class="page-banner journey-intro">
+      <h1>One house.<br><span>Six services.</span></h1>
+      <p>Scroll, and watch a single bungalow go from first lines to a finished tour.</p>
     </section>
 
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
+    <!-- SERVICES: one house taken through every service as you scroll.
+         Without JavaScript this is a picture followed by a plain list. -->
+    <section class="journey" id="services" aria-label="Our services">
+      <div class="journey-stage">
 
-      <div class="section-heading">
-        <p class="eyebrow">WHAT WE OFFER</p>
+        <div class="journey-view" id="journeyView">
+          <div class="scene" id="scene">
+            <div class="layer house" id="house">
+              <img class="layer lines" src="images/services/lines.jpg" alt="" width="1599" height="899">
+              <svg class="layer outline" viewBox="0 0 1599 899" aria-hidden="true">
+                <path pathLength="1" d="M0 846H502M1066 846H1599"/>
+                <path pathLength="1" d="M420 735V650H570V735M1030 735V650H1172V735"/>
+                <path pathLength="1" d="M512 650V443M545 650V443M1060 650V443M1095 650V443"/>
+                <path pathLength="1" d="M205 640V460M1340 640V488M205 640H420M1172 640H1340"/>
+                <path pathLength="1" d="M497 443H1110V412H497Z"/>
+                <path pathLength="1" d="M330 372H1277V398H330Z"/>
+                <path pathLength="1" d="M330 372L800 297L1277 372"/>
+                <path pathLength="1" d="M330 397L98 437V449L205 460M98 437H455"/>
+                <path pathLength="1" d="M1245 406L1450 442V457H1100"/>
+                <path pathLength="1" d="M1385 455V670M1405 455V670M1110 470H1418"/>
+                <path pathLength="1" d="M213 487H313V630H213ZM272 487V630M213 536H313M213 582H313"/>
+                <path pathLength="1" d="M465 487H512V630H465ZM465 536H512M465 582H512"/>
+                <path pathLength="1" d="M566 473H702V680H566ZM566 500H702"/>
+                <path pathLength="1" d="M592 503H673V678H592Z"/>
+                <path pathLength="1" d="M893 473H1055V635H893ZM975 473V635M893 530H1055M893 582H1055"/>
+                <path pathLength="1" d="M1253 487H1340V630H1253ZM1290 487V630M1253 536H1340M1253 582H1340"/>
+                <path pathLength="1" d="M722 445V680M741 445V680M760 445V680M779 445V680M798 445V680M817 445V680M836 445V680M855 445V680M874 445V680"/>
+                <path pathLength="1" d="M570 690H1030M555 712H1045M550 730H1050"/>
+                <path pathLength="1" d="M650 733L525 846M920 733L1043 846M606 772H966M568 806H1000M765 733V806"/>
+                <path class="dim" pathLength="1" d="M98 235H1450M98 222V248M1450 222V248M800 226V244"/>
+                <path class="dim" pathLength="1" d="M50 297V735M37 297H63M37 735H63"/>
+              </svg>
+              <img class="layer day" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(1).jpeg" alt="Finished exterior render of a bungalow with a central porch and timber screen" width="1599" height="899">
+              <img class="layer night" src="images/services/night.jpg" alt="" width="1599" height="899">
+              <div class="scan"></div>
+            </div>
+            <div class="layer room" id="room">
+              <img class="layer" src="images/services/interior.jpg" alt="Open-plan living room with a grey sofa, marble coffee table, timber wall and a kitchen behind" width="1600" height="900">
+              <img class="layer room-dark" src="images/services/interior-night.jpg" alt="" width="1600" height="900">
+            </div>
+            <img class="layer film" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(2).jpeg" alt="" width="1599" height="899">
+            <img class="layer film" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(3).jpeg" alt="" width="1599" height="899">
+            <img class="layer film" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.53.jpeg" alt="" width="1599" height="899">
+            <div class="layer tour" id="tour">
+              <img class="layer view" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(1).jpeg" alt="Front of the bungalow" width="1599" height="899">
+              <img class="layer view" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(2).jpeg" alt="Terrace corner of the bungalow" width="1599" height="899">
+              <img class="layer view" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.52%20(3).jpeg" alt="Garden side of the bungalow" width="1599" height="899">
+              <img class="layer view" src="images/WhatsApp%20Image%202026-10-15%20at%2017.26.53.jpeg" alt="Back porch of the bungalow" width="1599" height="899">
+            </div>
+          </div>
 
-        <h2>Turning concepts into visual experiences.</h2>
+          <div class="film-bars" aria-hidden="true"></div>
+          <p class="readout" id="readout" aria-hidden="true"></p>
 
-        <p>
-          From the first design concept to the final presentation,
-          our services help bring architectural possibilities to life.
-        </p>
-      </div>
+          <div class="tour-controls" id="tourControls">
+            <button type="button" data-turn="-1" aria-label="Walk left">&larr;</button>
+            <svg viewBox="0 0 120 90" aria-hidden="true">
+              <path d="M28 24H92V60H72V68H48V60H28Z"/>
+              <g id="tourMarker"><path d="M0 0L-13 -20H13Z"/><circle r="5"/></g>
+            </svg>
+            <button type="button" data-turn="1" aria-label="Walk right">&rarr;</button>
+            <span class="tour-label" id="tourLabel" role="status"></span>
+          </div>
+        </div>
 
+        <div class="journey-panel">
+          <nav class="timeline" id="timeline" aria-label="Jump to a service">
+            <button type="button" aria-label="Architectural Visualization"><i></i><span>Concept</span></button>
+            <button type="button" aria-label="3D Exterior Rendering"><i></i><span>Exterior</span></button>
+            <button type="button" aria-label="Material &amp; Lighting Studies"><i></i><span>Light</span></button>
+            <button type="button" aria-label="Interior Visualization"><i></i><span>Interior</span></button>
+            <button type="button" aria-label="Architectural Animation"><i></i><span>Animation</span></button>
+            <button type="button" aria-label="Virtual Tours"><i></i><span>Tour</span></button>
+          </nav>
 
-      <div class="card-grid">
-
-        <!-- SERVICE 01 -->
-        <article class="card">
-
-          <p class="eyebrow">01 / EXTERIORS</p>
-
-          <h2>3D Exterior Rendering</h2>
-
-          <p>
-            Present buildings through detailed visualizations that
-            communicate architectural form, materials, lighting,
-            landscaping, and the surrounding environment.
-          </p>
-
-          <ul>
-            <li>Residential exterior renders</li>
-            <li>Commercial building visualization</li>
-            <li>Materials and lighting studies</li>
-            <li>Landscaping and environment concepts</li>
-          </ul>
-
-        </article>
-
-
-        <!-- SERVICE 02 -->
-        <article class="card">
-
-          <p class="eyebrow">02 / INTERIORS</p>
-
-          <h2>Interior Visualization</h2>
-
-          <p>
-            Explore the atmosphere of interior spaces through
-            considered furniture arrangements, realistic materials,
-            natural lighting, and refined detailing.
-          </p>
-
-          <ul>
-            <li>Living room visualization</li>
-            <li>Bedroom and kitchen concepts</li>
-            <li>Office and commercial interiors</li>
-            <li>Furniture, finishes, and lighting</li>
-          </ul>
-
-        </article>
-
-
-        <!-- SERVICE 03 -->
-        <article class="card">
-
-          <p class="eyebrow">03 / ARCHITECTURE</p>
-
-          <h2>Architectural Visualization</h2>
-
-          <p>
-            Turn architectural drawings and design concepts into
-            clear visual presentations that help communicate
-            the character and potential of a proposed space.
-          </p>
-
-          <ul>
-            <li>Architectural concept visualization</li>
-            <li>Residential development concepts</li>
-            <li>Design presentation imagery</li>
-            <li>Visual studies of form and space</li>
-          </ul>
-
-        </article>
-
-
-        <!-- SERVICE 04 -->
-        <article class="card">
-
-          <p class="eyebrow">04 / ANIMATION</p>
-
-          <h2>Architectural Animation</h2>
-
-          <p>
-            Bring designs to life through motion-based presentations
-            that guide viewers through buildings and spaces.
-          </p>
-
-          <ul>
-            <li>Architectural walkthroughs</li>
-            <li>Interior and exterior flythroughs</li>
-            <li>Visual storytelling</li>
-            <li>Project presentation videos</li>
-          </ul>
-
-        </article>
-
-
-        <!-- SERVICE 05 -->
-        <article class="card">
-
-          <p class="eyebrow">05 / IMMERSIVE DESIGN</p>
-
-          <h2>Virtual Tours</h2>
-
-          <p>
-            Help audiences understand the layout, atmosphere, and
-            flow of a proposed environment through immersive
-            visual presentations.
-          </p>
-
-          <ul>
-            <li>Interactive space presentations</li>
-            <li>Interior walkthrough experiences</li>
-            <li>Property presentation concepts</li>
-            <li>Spatial storytelling</li>
-          </ul>
-
-        </article>
-
-
-        <!-- SERVICE 06 -->
-        <article class="card">
-
-          <p class="eyebrow">06 / DETAIL & FINISH</p>
-
-          <h2>Material & Lighting Studies</h2>
-
-          <p>
-            Explore how finishes, textures, natural light, and
-            artificial illumination influence the appearance
-            and mood of architectural spaces.
-          </p>
-
-          <ul>
-            <li>Material and finish exploration</li>
-            <li>Daylight and evening scenes</li>
-            <li>Lighting mood concepts</li>
-            <li>Colour and atmosphere studies</li>
-          </ul>
-
-        </article>
+          <div class="chapters">
+            <article class="chapter" id="service-1">
+              <h2>Architectural Visualization</h2>
+              <p>Every project starts as lines on a page. We turn drawings and design concepts into clear visuals that show the character of a proposed space.</p>
+              <ul>
+                <li>Concept visualization</li>
+                <li>Residential development concepts</li>
+                <li>Design presentation imagery</li>
+                <li>Studies of form and space</li>
+              </ul>
+            </article>
+            <article class="chapter" id="service-2">
+              <h2>3D Exterior Rendering</h2>
+              <p>The same lines, now with stone, timber, planting and sky. See how the building will sit in its surroundings before work begins on site.</p>
+              <ul>
+                <li>Residential exterior renders</li>
+                <li>Commercial building visualization</li>
+                <li>Materials and lighting studies</li>
+                <li>Landscaping and environment</li>
+              </ul>
+            </article>
+            <article class="chapter" id="service-3">
+              <h2>Material &amp; Lighting Studies</h2>
+              <p>Finishes change with the hour. We test how textures, daylight and evening lighting shape the mood of the design.</p>
+              <ul>
+                <li>Material and finish exploration</li>
+                <li>Daylight and evening scenes</li>
+                <li>Lighting mood concepts</li>
+                <li>Colour and atmosphere studies</li>
+              </ul>
+            </article>
+            <article class="chapter" id="service-4">
+              <h2>Interior Visualization</h2>
+              <p>Step through the front door and watch the morning come in. See how furniture, finishes and light work together.</p>
+              <ul>
+                <li>Living room visualization</li>
+                <li>Bedroom and kitchen concepts</li>
+                <li>Office and commercial interiors</li>
+                <li>Furniture, finishes and lighting</li>
+              </ul>
+            </article>
+            <article class="chapter" id="service-5">
+              <h2>Architectural Animation</h2>
+              <p>Now the camera moves. We guide viewers around and through the design, one considered shot at a time.</p>
+              <ul>
+                <li>Architectural walkthroughs</li>
+                <li>Interior and exterior flythroughs</li>
+                <li>Visual storytelling</li>
+                <li>Project presentation videos</li>
+              </ul>
+            </article>
+            <article class="chapter" id="service-6">
+              <h2>Virtual Tours</h2>
+              <p>Your turn to look around. Drag the picture to walk around the house and see it from every corner.</p>
+              <ul>
+                <li>Interactive space presentations</li>
+                <li>Interior walkthrough experiences</li>
+                <li>Property presentations</li>
+                <li>Spatial storytelling</li>
+              </ul>
+            </article>
+          </div>
+        </div>
 
       </div>
-
     </section>
 
 
@@ -297,6 +270,7 @@
 
 
   <script src="js/main.js"></script>
+  <script src="js/services.js"></script>
 
 </body>
 </html>

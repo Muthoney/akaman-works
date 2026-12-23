@@ -1,0 +1,31 @@
+/* AKAMAN WORKS: CLIENTS PAGE */
+
+.clients { padding: 80px 7% 100px; }
+.clients-head { margin-bottom: 48px; }
+.clients-head h1 { margin-bottom: 14px; font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.clients-head p { margin: 0; font-size: 1.1rem; }
+
+.client-list { list-style: none; border-bottom: 1px solid var(--color-border); }
+
+.client-list a {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  align-items: center;
+  gap: 44px;
+  padding: 24px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.client-list img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.client-name { color: var(--color-cream); font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.2; }
+.client-link { color: var(--color-gold); text-decoration: underline; text-underline-offset: 5px; }
+.client-list a:hover .client-name { color: var(--color-gold); }
+.client-list a:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
+
+@media (max-width: 700px) {
+  .clients { padding: 56px 6% 72px; }
+  .client-list a { grid-template-columns: 130px 1fr; gap: 4px 18px; padding: 18px 0; }
+  .client-list img { grid-row: span 2; }
+  .client-name { align-self: end; font-size: 1.3rem; }
+  .client-link { align-self: start; font-size: 0.9rem; }
+}

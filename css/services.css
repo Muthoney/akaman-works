@@ -1,0 +1,189 @@
+/* AKAMAN WORKS: SERVICES JOURNEY
+   js/services.js adds .is-live and drives every layer from scroll position. */
+
+.journey-intro { padding-top: 70px; padding-bottom: 60px; }
+.journey-intro h1 span { color: var(--color-gold); }
+.journey-intro p:last-child { max-width: 480px; margin: 0 auto; font-size: 1.1rem; }
+
+.journey { background: #18110d; }
+
+/* Plain version, used when JavaScript is unavailable */
+.journey-view { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #18110d; }
+.layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.journey:not(.is-live) :is(.room, .film, .tour, .tour-controls, .timeline, .night, .scan) { display: none; }
+.chapters { padding: 40px 7%; }
+.chapter { max-width: 760px; margin-bottom: 48px; }
+.chapter p { max-width: 52ch; }
+.chapter ul { padding-left: 20px; }
+
+/* Live version */
+.is-live { height: calc(100vh * 7.6); }
+
+.is-live .journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.is-live .journey-view { flex: 1; min-height: 0; aspect-ratio: auto; container-type: size; }
+
+/* The scene always covers the view and keeps the render's own proportions,
+   so the traced outline, render and night version stay perfectly aligned. */
+.is-live .scene {
+  --w: max(100cqw, 177.9cqh);
+  position: absolute;
+  left: 50%;
+  top: calc((100cqh - var(--w) * 0.5622) * 0.68);
+  width: var(--w);
+  aspect-ratio: 1599 / 899;
+  margin-left: calc(var(--w) / -2);
+}
+
+.is-live .layer { will-change: opacity, transform; }
+.house { transform-origin: 39.6% 66%; }
+
+.outline { fill: none; stroke: #f0d9b4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.outline path { stroke-dasharray: 1 1; }
+.outline .dim { stroke: #a5805a; stroke-width: 2; }
+
+.scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #ffe3b5;
+  box-shadow: 0 0 34px 8px rgba(255, 196, 120, 0.55);
+}
+
+.film-bars { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.film-bars::before,
+.film-bars::after { content: ""; position: absolute; left: 0; right: 0; height: 66px; background: #000; }
+.film-bars::before { top: 0; }
+.film-bars::after { bottom: 0; }
+
+.readout {
+  position: absolute;
+  top: 22px;
+  right: 7%;
+  margin: 0;
+  padding: 6px 14px;
+  background: rgba(10, 8, 7, 0.78);
+  color: var(--color-cream);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s ease;
+}
+.readout:empty { opacity: 0; }
+
+/* Tour */
+.tour { touch-action: pan-y; cursor: grab; user-select: none; }
+.tour.is-dragging { cursor: grabbing; }
+.tour .view { -webkit-user-drag: none; pointer-events: none; }
+
+.tour-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: 48px 96px 48px;
+  align-items: center;
+  justify-items: center;
+  gap: 2px 10px;
+  padding: 10px 14px;
+  background: rgba(10, 8, 7, 0.86);
+  border-radius: var(--radius);
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.tour-controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #6d5545;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.tour-controls button:hover { background: var(--color-brown); }
+.tour-controls svg { width: 96px; height: 72px; overflow: visible; }
+.tour-controls svg > path { fill: var(--color-brown); stroke: var(--color-gold); stroke-width: 1.5; }
+#tourMarker { fill: var(--color-cream); }
+#tourMarker path { fill-opacity: 0.35; }
+.tour-label { grid-column: 1 / -1; color: var(--color-cream); font-size: 0.9rem; line-height: 1.4; }
+
+/* Panel: timeline and text */
+.is-live .journey-panel { flex: none; background: var(--color-black); }
+
+.timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 0 7%; }
+.timeline button {
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  color: #a99d91;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+.timeline i { display: block; height: 5px; margin-bottom: 10px; background: #3a2a21; overflow: hidden; }
+.timeline i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+.timeline button:hover,
+.timeline [aria-current] { color: var(--color-cream); }
+.journey button:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 2px; }
+
+.is-live .chapters { display: grid; padding: 14px 7% 26px; }
+.is-live .chapter {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1fr;
+  align-items: start;
+  gap: 40px;
+  max-width: none;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.4s ease;
+}
+.is-live .chapter.is-active { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.12s; }
+.is-live .chapter h2 { margin: 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.12; text-wrap: balance; }
+.is-live .chapter p { margin: 0; line-height: 1.65; }
+.is-live .chapter ul { padding: 0; list-style: none; }
+.is-live .chapter li { padding: 3px 0; color: var(--color-beige); font-size: 0.95rem; line-height: 1.6; }
+
+@media (max-width: 850px) {
+  /* A shorter picture keeps more of the house in frame on narrow screens */
+  .is-live .journey-view { flex: none; height: 47vh; height: 47svh; }
+  .is-live .journey-panel { flex: 1; }
+  .film-bars::before, .film-bars::after { height: 48px; }
+  .timeline { padding: 0 6%; }
+  .timeline span { display: none; }
+  .timeline button { padding: 0 0 12px; }
+  .is-live .chapters { padding: 12px 6% 20px; }
+  .is-live .chapter { grid-template-columns: 1fr; gap: 14px; align-content: start; }
+  .is-live .chapter ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .is-live .chapter li { font-size: 0.87rem; line-height: 1.4; }
+  .readout { top: 12px; right: 6%; font-size: 0.9rem; }
+  .tour-controls { bottom: 10px; padding: 6px 10px; }
+  .tour-controls svg { height: 54px; }
+}
+
+/* Short landscape screens: keep room for the picture */
+@media (max-height: 520px) {
+  .is-live .journey-view { flex: 1; height: auto; }
+  .is-live .journey-panel { flex: none; }
+  .is-live .chapter ul { display: none; }
+  .is-live .chapter { grid-template-columns: 1fr 1.4fr; gap: 24px; }
+  .is-live .chapters { padding-bottom: 12px; }
+}

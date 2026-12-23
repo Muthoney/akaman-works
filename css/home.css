@@ -1,0 +1,27 @@
+/* AKAMAN WORKS: HOME PAGE */
+
+.still-hero {
+  display: flex;
+  align-items: center;
+  min-height: max(560px, calc(100vh - 83px));
+  padding: 80px 7%;
+  background:
+    linear-gradient(90deg, rgba(10, 8, 7, 0.93) 0%, rgba(10, 8, 7, 0.72) 38%, rgba(10, 8, 7, 0.05) 78%),
+    url("../images/zuri-01-garden.jpg") 60% 35% / cover;
+}
+
+.still-hero-text { max-width: 600px; }
+.still-hero h1 { margin-bottom: 22px; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.08; text-wrap: balance; }
+.still-hero h1 span { color: var(--color-gold); }
+.still-hero p { max-width: 460px; margin: 0; color: var(--color-cream); font-size: 1.1rem; }
+.still-hero .btn-outline { border-color: var(--color-gold); }
+
+@media (max-width: 700px) {
+  .still-hero {
+    align-items: flex-end;
+    padding: 260px 6% 48px;
+    background:
+      linear-gradient(180deg, rgba(10, 8, 7, 0) 0%, rgba(10, 8, 7, 0.9) 48%, #0a0a0a 100%),
+      url("../images/zuri-01-garden.jpg") 45% 0 / auto 420px no-repeat #0a0a0a;
+  }
+}

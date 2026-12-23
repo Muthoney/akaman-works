@@ -1,0 +1,162 @@
+/* AKAMAN WORKS: ABOUT PAGE */
+
+/* The lens */
+.lens {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(520px, calc(100vh - 83px), 860px);
+  padding: 60px 7%;
+  overflow: hidden;
+  background: #18110d;
+}
+
+.lens-picture {
+  --x: 58%;
+  --y: 46%;
+  --r: 150px;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 76%;
+  touch-action: pan-y;
+}
+
+.lens-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+
+/* Blends the drawing into the page behind the heading */
+.lens-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -2px;
+  background: linear-gradient(90deg, #18110d 1%, rgba(24, 17, 13, 0.75) 18%, rgba(24, 17, 13, 0) 42%);
+  pointer-events: none;
+}
+
+.lens-picture .lens-render {
+  clip-path: circle(var(--r) at var(--x) var(--y));
+}
+
+.lens-ring {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 3px solid var(--color-gold);
+  border-radius: 50%;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.lens-text {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  pointer-events: none;
+}
+
+.lens-text h1 { margin-bottom: 22px; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.08; text-wrap: balance; }
+.lens-text h1 span { display: block; color: var(--color-gold); }
+.lens-text p { max-width: 320px; margin-bottom: 26px; color: var(--color-cream); font-size: 1.1rem; }
+.lens-text .btn { pointer-events: auto; border-color: var(--color-gold); background: #18110d; }
+
+/* Floor plan: the one light, paper-like area of the site */
+.house {
+  --ink: #38251d;
+  padding: 90px 7%;
+  background: var(--color-cream);
+  color: #574439;
+}
+
+.house h2, .house h3 { color: var(--ink); }
+.house-head { max-width: 640px; margin-bottom: 40px; }
+.house-head p { margin: 0; font-size: 1.1rem; }
+
+.house-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.plan { display: block; width: 100%; height: auto; }
+.rooms rect { fill: transparent; transition: fill 0.7s ease; cursor: pointer; }
+.rooms rect:hover { fill: rgba(200, 168, 124, 0.22); }
+.rooms rect.is-lit { fill: #e8bd7f; }
+.plan g:not(.rooms) { pointer-events: none; }
+.walls path { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: square; }
+.furniture { fill: none; stroke: #80604a; stroke-width: 1.8; stroke-linejoin: round; }
+.glazing path { stroke: var(--color-cream); stroke-width: 4; }
+.doors path { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.terrace-edge { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 14 9; pointer-events: none; }
+.room-names { fill: var(--ink); font-size: 21px; font-weight: 600; text-anchor: middle; }
+.room-names text { paint-order: stroke; stroke: var(--color-cream); stroke-width: 5; stroke-opacity: 0.6; }
+.room-names .entry { font-size: 17px; font-weight: 400; }
+#walker ellipse { fill: #a9431f; }
+#walker circle { fill: var(--ink); }
+#footprints ellipse { fill: var(--ink); animation: footprint 5s linear forwards; }
+@keyframes footprint { 0%, 40% { opacity: 0.6; } 100% { opacity: 0; } }
+
+.room-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+
+.room-buttons button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #a48a75;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.room-buttons button:not([aria-pressed="true"]):hover { background: rgba(200, 168, 124, 0.3); }
+.room-buttons [aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--color-cream); }
+
+.room-text + .room-text { margin-top: 36px; }
+.room-text h3 { margin-bottom: 14px; font-size: 1.9rem; }
+.room-text p, .room-text dd { line-height: 1.7; }
+.room-text dt { color: var(--ink); font-weight: 700; }
+.room-text dd { margin: 0 0 16px; }
+
+/* Interactive version: one room at a time */
+.is-open .room-texts { display: grid; }
+.is-open .room-text { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.is-open .room-text.is-active { visibility: visible; opacity: 1; transform: none; }
+.house:not(.is-open) :is(.room-buttons, .next-room) { display: none; }
+
+.next-room {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid #a9431f;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.next-room span { display: inline-block; transition: transform var(--transition); }
+.next-room:hover span { transform: translateX(6px); }
+.house button:focus-visible { outline: 3px solid #a9431f; outline-offset: 3px; }
+
+@media (max-width: 850px) {
+  .lens { flex-direction: column; align-items: stretch; min-height: 0; padding: 0; }
+  .lens-picture { --r: 92px; position: relative; order: 2; width: 100%; height: 52vh; min-height: 320px; }
+  .lens-picture::after { display: none; }
+  .lens-text { max-width: none; padding: 48px 6% 32px; }
+  .house { padding: 64px 5%; }
+  .house-layout { grid-template-columns: 1fr; }
+  .room-names { font-size: 30px; }
+  .room-names .entry { font-size: 24px; }
+}

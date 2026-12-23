@@ -976,3 +976,317 @@ p {
   }
 }
 
+
+/* PORTFOLIO IMAGES */
+
+img.project-visual {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.project-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.project-featured .project-visual {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .project-featured {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+
+/* OUR WORK: PROJECT SETS */
+
+.project-set {
+  max-width: 1240px;
+  margin: 0 auto 100px;
+}
+
+.project-set:last-child {
+  margin-bottom: 0;
+}
+
+.project-set-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px 48px;
+  margin-bottom: 28px;
+}
+
+.project-set-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.project-set-head h3 {
+  margin-bottom: 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.project-set-head p:not(.eyebrow) {
+  margin-bottom: 12px;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-dark);
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+.shot:hover img {
+  filter: brightness(1.07);
+}
+
+.shot:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shot-grid .shot {
+  aspect-ratio: 16 / 9;
+}
+
+.shot-grid .shot:hover img {
+  transform: scale(1.03);
+}
+
+.shot-grid .shot-wide {
+  grid-column: 1 / -1;
+}
+
+.shot-grid .shot-tall {
+  aspect-ratio: 763 / 506;
+}
+
+/* Four pictures that read as one scene. The top pair is cropped so the
+   roofline runs straight across both; column widths follow each picture's
+   proportions so every row fills the frame exactly. */
+.mosaic {
+  --seam: clamp(3px, 0.5vw, 6px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seam);
+  padding: var(--seam);
+  background: var(--color-cream);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.mosaic .shot {
+  width: auto;
+}
+
+.mosaic .mosaic-patio {
+  flex: 0 0 calc((100% - var(--seam)) * 506 / 1268);
+  aspect-ratio: 506 / 427;
+}
+
+.mosaic .mosaic-veranda {
+  flex: 1 1 50%;
+}
+
+.mosaic .mosaic-entrance,
+.mosaic .mosaic-arrival {
+  flex: 1 1 45%;
+  aspect-ratio: 505 / 500;
+}
+
+.mosaic .shot img {
+  /* Slight enlargement hides the pale edge pixels in the source files. */
+  transform: scale(1.012);
+}
+
+.mosaic-veranda {
+  position: relative;
+}
+
+.mosaic-veranda img {
+  position: absolute;
+  inset: 0;
+  object-position: center top;
+  transform-origin: center top;
+}
+
+.mosaic-patio img {
+  object-position: center bottom;
+  transform-origin: right bottom;
+}
+
+/* Full-size viewer */
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 64px 5vw 24px;
+  border: 0;
+  background: rgba(8, 7, 6, 0.96);
+  color: var(--color-text);
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.viewer img {
+  min-height: 0;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+}
+
+.viewer-caption {
+  margin: 0;
+  max-width: 700px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.viewer-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  background: var(--color-dark);
+  color: var(--color-gold);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer-btn:hover {
+  background: var(--color-brown);
+}
+
+.viewer-close { top: 12px; right: 16px; }
+.viewer-prev { top: calc(50% - 24px); left: 12px; }
+.viewer-next { top: calc(50% - 24px); right: 12px; }
+
+@media (max-width: 700px) {
+  .project-set {
+    margin-bottom: 70px;
+  }
+
+  .project-set-head {
+    grid-template-columns: 1fr;
+  }
+
+  .shot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer-prev,
+  .viewer-next {
+    top: 12px;
+  }
+
+  .viewer-prev { left: 16px; }
+  .viewer-next { left: 72px; right: auto; }
+}
+
+
+/* HOME: PICTURES FROM INSTAGRAM */
+
+.insta {
+  max-width: 1240px;
+  margin: 0 auto 56px;
+}
+
+a.shot {
+  cursor: pointer;
+}
+
+.insta-panorama {
+  --seam: clamp(3px, 0.5vw, 6px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--seam);
+  padding: var(--seam);
+  margin-bottom: 48px;
+  background: var(--color-cream);
+}
+
+.insta-panorama .shot {
+  aspect-ratio: 482 / 566;
+}
+
+/* Hides the dark border in the first source picture. */
+.insta-panorama .shot img {
+  transform: scale(1.025);
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 24px;
+}
+
+.insta-grid .shot {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+}
+
+.insta-grid article:nth-child(n + 3) .shot {
+  aspect-ratio: 502 / 378;
+}
+
+.insta-grid .eyebrow {
+  margin-bottom: 8px;
+}
+
+.insta-grid h3 {
+  margin-bottom: 6px;
+}
+
+.insta-grid p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .insta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keeps all six menu links on one line on phones */
+@media (max-width: 560px) {
+  .navbar { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 4px; }
+  .navbar a { font-size: clamp(0.7rem, 3.4vw, 0.9rem); letter-spacing: 0; white-space: nowrap; }
+}
